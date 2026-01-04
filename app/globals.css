@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /*  custom colors here */
+  --color-primary: #604cc3;
+  --color-secondary: #ff6600;
+  --color-dark: #171717;
+  --color-light: #f5f5f5;
+  --color-white: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* expose your custom colors to tailwind */
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-dark: var(--color-dark);
+  --color-light: var(--color-light);
+  --color-white: var(--color-white);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.canvas-hires {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.no-select {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+.draggable-item.selected {
+  outline: 2px solid #3b82f6;
+}
+[contenteditable="true"] {
+  cursor: text; /* I-beam cursor */
+}
+
+.cursor-resize {
+  cursor: e-resize !important;
+}
+.resize-handle {
+  width: 10px;
+  height: 10px;
+  background: white;
+  border: 2px solid #3b82f6; /* blue border */
+  border-radius: 50%;
+  position: absolute;
+  z-index: 50;
+  pointer-events: auto;
+}
+
+/* Corner Positions */
+.resize-handle.tl {
+  background: white;
+
+  top: -6px;
+  left: -6px;
+  cursor: nwse-resize;
+}
+.resize-handle.tr {
+  background: white;
+  top: -6px;
+  right: -6px;
+  cursor: nesw-resize;
+}
+.resize-handle.bl {
+  background: white;
+  bottom: -6px;
+  left: -6px;
+  cursor: nesw-resize;
+}
+.resize-handle.br {
+  background: white;
+  bottom: -6px;
+  right: -6px;
+  cursor: nwse-resize;
+}
+
+/* IMPORTANT: do NOT override cursor globally! */
+.draggable-item {
+  width: 100%;
+  position: absolute;
+  padding: 10px 10 10px 10px;
+  pointer-events: auto;
+  min-height: max-content;
+}
+
+.drag-handle {
+  width: 35px; /* Column width */
+  height: 30px;
+  background: rgba(0, 0, 0, 0.027);
+  position: absolute;
+  user-select: none;
+  right: 0;
+  z-index: 99999;
+}
+.editable {
+  width: 100%;
+  pointer-events: auto;
+  min-height: max-content;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.drag-handle .handle-icon {
+  padding-right: 10px;
+  font-size: 25px;
+  opacity: 0.4;
+}
+
+/* Resize Handles */
